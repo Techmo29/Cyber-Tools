@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber-Tools | Defensive Security & Threat Detection Toolkit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #090d16; color: #e2e8f0; }
+    .card { background: #111827; border: 1px solid #1f2937; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .card:hover { transform: translateY(-2px); border-color: #10b981; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono font-bold text-lg tracking-tight text-white">Techmo29 / Cyber-Tools</span>
+      </div>
+      <a href="https://github.com/Techmo29/Cyber-Tools" target="_blank" rel="noopener"
+         class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+        View on GitHub →
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-12 text-center">
+    <div class="inline-block px-3 py-1 mb-4 text-xs font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+      Python 3.10+ &bull; YARA &bull; Blue Team Lab Toolkit
+    </div>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl mx-auto leading-tight">
+      Defensive Monitoring &amp; Threat Detection Utilities
+    </h1>
+    <p class="mt-4 text-slate-400 text-lg max-w-2xl mx-auto">
+      A modular collection of lightweight Python scripts and YARA rules for packet inspection, log correlation, endpoint integrity, and anomaly detection.
+    </p>
+
+    <!-- Quick Clone Box -->
+    <div class="mt-8 max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between gap-3 text-left font-mono text-sm">
+      <code id="clone-cmd" class="text-emerald-300 overflow-x-auto whitespace-nowrap">git clone https://github.com/Techmo29/Cyber-Tools.git &amp;&amp; cd Cyber-Tools</code>
+      <button onclick="copyCmd()" id="copy-btn"
+              class="shrink-0 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium transition">
+        Copy
+      </button>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="max-w-6xl mx-auto px-6 pb-20">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <h2 class="text-xl font-bold text-white">Included Utilities <span class="text-slate-500 font-mono text-sm">(11)</span></h2>
+      <div class="flex flex-wrap gap-2 text-xs font-medium" id="filters">
+        <button data-cat="all" class="filter-btn active px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold">All</button>
+        <button data-cat="network" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Network</button>
+        <button data-cat="logs" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Logs &amp; SIEM</button>
+        <button data-cat="endpoint" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Endpoint &amp; Static</button>
+        <button data-cat="threat" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Phishing &amp; Creds</button>
+      </div>
+    </div>
+
+    <!-- Tools Grid -->
+    <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Disclaimer & Footer -->
+  <footer class="border-t border-slate-800/80 py-10 text-center text-sm text-slate-500 px-6">
+    <p class="max-w-2xl mx-auto mb-3 text-slate-400">
+      <strong class="text-slate-300">Disclaimer:</strong> Intended for authorized security testing, lab environments, learning, and defensive monitoring only.
+    </p>
+    <p>Built by <a href="https://github.com/Techmo29" class="text-emerald-400 hover:underline">Mufarowashe Muringani (Techmo29)</a></p>
+  </footer>
+
+  <script>
+    const tools = [
+      { file: "network_packet_sniff.py", cat: "network", badge: "Network", desc: "Captures and inspects live network packets for traffic visibility and protocol analysis.", cmd: "sudo python3 network_packet_sniff.py" },
+      { file: "arp_lan_monitor.py", cat: "network", badge: "Network", desc: "Monitors local ARP traffic to detect spoofing anomalies and unauthorized LAN hosts.", cmd: "sudo python3 arp_lan_monitor.py" },
+      { file: "dns_tunneling_exfiltration_detector.py", cat: "network", badge: "Network", desc: "Flags high-entropy or abnormal DNS query patterns indicative of tunneling and exfiltration.", cmd: "python3 dns_tunneling_exfiltration_detector.py" },
+      { file: "firewall_log_analyzer.py", cat: "logs", badge: "Logs & SIEM", desc: "Parses firewall logs to surface blocked spikes, port scans, and suspicious source IPs.", cmd: "python3 firewall_log_analyzer.py" },
+      { file: "auth_log_brute_force_detector.py", cat: "logs", badge: "Logs & SIEM", desc: "Detects repeated failed authentication attempts, brute-force bursts, and password spraying.", cmd: "python3 auth_log_brute_force_detector.py" },
+      { file: "siem_correlator.py", cat: "logs", badge: "Logs & SIEM", desc: "Correlates multi-source security telemetry to surface high-confidence incident alerts.", cmd: "python3 siem_correlator.py" },
+      { file: "file_integrity_monitor.py", cat: "endpoint", badge: "Endpoint", desc: "Tracks baseline SHA-256 file hashes to alert on unauthorized file modifications or additions.", cmd: "python3 file_integrity_monitor.py" },
+      { file: "suspicious_scripts.yar", cat: "endpoint", badge: "YARA", desc: "Static YARA detection rules for identifying obfuscated or malicious script patterns.", cmd: "yara suspicious_scripts.yar <target_path>" },
+      { file: "email_header_analyzer.py", cat: "threat", badge: "Threat Intel", desc: "Inspects routing hops, SPF/DKIM/DMARC alignment, and spoofing indicators in email headers.", cmd: "python3 email_header_analyzer.py" },
+      { file: "phishing_url_classifier.py", cat: "threat", badge: "Threat Intel", desc: "Extracts lexical and structural URL features to classify potential phishing links.", cmd: "python3 phishing_url_classifier.py" },
+      { file: "password_strength_and_generator.py", cat: "threat", badge: "Credentials", desc: "Evaluates password entropy/weaknesses and generates strong cryptographic credentials.", cmd: "python3 password_strength_and_generator.py" }
+    ];
+
+    const grid = document.getElementById("tools-grid");
+    function render(filter = "all") {
+      grid.innerHTML = tools
+        .filter(t => filter === "all" || t.cat === filter)
+        .map(t => `
+          <div class="card rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${t.badge}</span>
+                <a href="https://github.com/Techmo29/Cyber-Tools/blob/main/${t.file}" target="_blank" rel="noopener" class="text-xs text-slate-400 hover:text-white">Source ↗</a>
+              </div>
+              <h3 class="font-mono font-semibold text-white text-sm break-all mb-2">${t.file}</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">${t.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80">
+              <code class="block text-xs font-mono text-slate-300 bg-slate-950 px-3 py-2 rounded-lg overflow-x-auto whitespace-nowrap">${t.cmd}</code>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        btn.className = "filter-btn active px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold";
+        render(btn.dataset.cat);
+      });
+    });
+
+    function copyCmd() {
+      navigator.clipboard.writeText(document.getElementById("clone-cmd").innerText);
+      const btn = document.getElementById("copy-btn");
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = "Copy", 1500);
+    }
+
+    render();
+  </script>
+</body>
+</html>
