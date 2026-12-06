@@ -1,133 +1,506 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyber-Tools | Defensive Security & Threat Detection Toolkit</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { background-color: #090d16; color: #e2e8f0; }
-    .card { background: #111827; border: 1px solid #1f2937; transition: transform 0.15s ease, border-color 0.15s ease; }
-    .card:hover { transform: translateY(-2px); border-color: #10b981; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER-TOOLS // Network Access</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cyan: #00e5ff;
+  --red: #ff304f;
+  --bg: #05090d;
+  --panel: #0a121a;
+  --border: #16313b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #d8e8ed;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+.mono { font-family: 'Share Tech Mono', monospace; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    rgba(0,229,255,.025) 4px
+  );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .2;
+  background-image:
+    linear-gradient(rgba(0,229,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.07) 1px, transparent 1px);
+  background-size: 45px 45px;
+}
+
+.glow {
+  text-shadow: 0 0 12px rgba(0,229,255,.65);
+}
+
+.panel {
+  background: linear-gradient(145deg,#0c1821,#080e14);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: .25s ease;
+}
+
+.panel:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0,229,255,.12);
+  transform: translateY(-3px);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 2px;
+  top: -1px;
+  left: 15px;
+  background: var(--cyan);
+}
+
+.btn {
+  border: 1px solid #15505b;
+  background: rgba(0,229,255,.06);
+  color: var(--cyan);
+  transition: .2s;
+}
+
+.btn:hover, .btn.active {
+  background: var(--cyan);
+  color: #02090c;
+  box-shadow: 0 0 15px rgba(0,229,255,.3);
+}
+
+.scan {
+  height: 2px;
+  width: 100%;
+  position: absolute;
+  background: linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation: scanning 5s linear infinite;
+  opacity: .6;
+}
+
+@keyframes scanning {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+@keyframes blink {
+  50% { opacity: .3; }
+}
+
+.blink { animation: blink 1.5s infinite; }
+
+.glitch:hover {
+  animation: glitch .2s linear 2;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px,-1px); }
+  50% { transform: translate(-2px,1px); }
+  75% { transform: translate(1px,2px); }
+  100% { transform: translate(0); }
+}
+
+.tool-card { min-height: 235px; }
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.red { color: var(--red); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #15505b; }
+
+</style>
 </head>
-<body class="font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-  <!-- Header -->
-  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-mono font-bold text-lg tracking-tight text-white">Techmo29 / Cyber-Tools</span>
-      </div>
-      <a href="https://github.com/Techmo29/Cyber-Tools" target="_blank" rel="noopener"
-         class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
-        View on GitHub →
-      </a>
-    </div>
-  </header>
+<body>
 
-  <!-- Hero -->
-  <section class="max-w-6xl mx-auto px-6 pt-16 pb-12 text-center">
-    <div class="inline-block px-3 py-1 mb-4 text-xs font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
-      Python 3.10+ &bull; YARA &bull; Blue Team Lab Toolkit
+<!-- TOP NAVIGATION -->
+<header class="sticky top-0 z-30 border-b border-cyan-950 bg-black/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <div class="flex items-center gap-3">
+      <span class="status-dot blink"></span>
+      <span class="mono text-xl text-white tracking-widest">
+        CYBER<span class="glow text-cyan-400">_</span>TOOLS
+      </span>
+      <span class="hidden sm:block text-xs text-slate-600 mono">
+        // NODE_029
+      </span>
     </div>
-    <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl mx-auto leading-tight">
-      Defensive Monitoring &amp; Threat Detection Utilities
+
+    <a href="https://github.com/Techmo29/Cyber-Tools"
+       target="_blank"
+       rel="noopener"
+       class="btn px-4 py-2 text-xs mono uppercase">
+       Access Repository ↗
+    </a>
+
+  </div>
+</header>
+
+<!-- HERO -->
+<main class="max-w-7xl mx-auto px-6">
+
+<section class="relative py-20 md:py-28 overflow-hidden">
+
+  <div class="scan"></div>
+
+  <div class="relative z-10 max-w-3xl">
+
+    <div class="mono text-cyan-400 text-xs tracking-[.3em] mb-6">
+      [ ESTABLISHING SECURE CONNECTION ]
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-bold uppercase leading-none text-white glitch">
+      THE NETWORK<br>
+      IS <span class="text-cyan-400 glow">WATCHING.</span>
     </h1>
-    <p class="mt-4 text-slate-400 text-lg max-w-2xl mx-auto">
-      A modular collection of lightweight Python scripts and YARA rules for packet inspection, log correlation, endpoint integrity, and anomaly detection.
+
+    <p class="mono text-xs text-slate-500 mt-6 tracking-wider">
+      DEFENSIVE SECURITY // NETWORK INTELLIGENCE // THREAT DETECTION
     </p>
 
-    <!-- Quick Clone Box -->
-    <div class="mt-8 max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between gap-3 text-left font-mono text-sm">
-      <code id="clone-cmd" class="text-emerald-300 overflow-x-auto whitespace-nowrap">git clone https://github.com/Techmo29/Cyber-Tools.git &amp;&amp; cd Cyber-Tools</code>
-      <button onclick="copyCmd()" id="copy-btn"
-              class="shrink-0 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium transition">
-        Copy
+    <p class="text-lg md:text-xl text-slate-400 mt-5 max-w-xl leading-relaxed">
+      Every packet tells a story. Every anomaly leaves a trace.
+      A collection of Python-based security utilities designed to
+      monitor, investigate and expose suspicious activity.
+    </p>
+
+    <div class="flex flex-wrap gap-3 mt-8">
+
+      <a href="#utilities" class="btn px-6 py-3 mono text-sm">
+        INITIALIZE TOOLS →
+      </a>
+
+      <button onclick="copyCommand()" class="px-6 py-3 border border-slate-700 text-slate-400 hover:border-cyan-400 hover:text-cyan-400 mono text-sm">
+        COPY CLONE COMMAND
       </button>
-    </div>
-  </section>
 
-  <!-- Filter Tabs -->
-  <section class="max-w-6xl mx-auto px-6 pb-20">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-      <h2 class="text-xl font-bold text-white">Included Utilities <span class="text-slate-500 font-mono text-sm">(11)</span></h2>
-      <div class="flex flex-wrap gap-2 text-xs font-medium" id="filters">
-        <button data-cat="all" class="filter-btn active px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold">All</button>
-        <button data-cat="network" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Network</button>
-        <button data-cat="logs" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Logs &amp; SIEM</button>
-        <button data-cat="endpoint" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Endpoint &amp; Static</button>
-        <button data-cat="threat" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Phishing &amp; Creds</button>
+    </div>
+
+    <div class="mt-5 mono text-xs text-slate-600" id="clone-command">
+      $ git clone https://github.com/Techmo29/Cyber-Tools.git
+    </div>
+
+  </div>
+
+  <div class="hidden lg:block absolute right-10 top-20 w-72 opacity-50">
+    <div class="border border-cyan-900 p-5 mono text-xs text-cyan-500">
+      <div class="flex justify-between mb-5">
+        <span>NETWORK SCAN</span>
+        <span class="red blink">LIVE</span>
       </div>
+      <div class="text-5xl glow mb-2">029</div>
+      <div class="text-slate-500">SECURITY NODE</div>
+      <div class="border-t border-cyan-950 mt-5 pt-4 space-y-3">
+        <div>PACKET ANALYSIS ........ OK</div>
+        <div>THREAT MONITOR ......... ON</div>
+        <div>INTEGRITY CHECK ........ ON</div>
+        <div>ACCESS CONTROL ......... ACTIVE</div>
+      </div>
+      <div class="mt-5 h-1 bg-cyan-950">
+        <div class="h-full bg-cyan-400 w-4/5"></div>
+      </div>
+      <div class="mt-2 text-slate-600">SYSTEM STATUS: OPERATIONAL</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SYSTEM STATUS -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16">
+
+  <div class="panel p-4">
+    <div class="mono text-xs text-slate-600">AVAILABLE MODULES</div>
+    <div class="text-3xl font-bold text-cyan-400 mt-1">11</div>
+  </div>
+
+  <div class="panel p-4">
+    <div class="mono text-xs text-slate-600">CORE LANGUAGE</div>
+    <div class="text-3xl font-bold text-white mt-1">PYTHON</div>
+  </div>
+
+  <div class="panel p-4">
+    <div class="mono text-xs text-slate-600">DETECTION ENGINE</div>
+    <div class="text-3xl font-bold text-white mt-1">YARA</div>
+  </div>
+
+  <div class="panel p-4">
+    <div class="mono text-xs text-slate-600">OPERATION MODE</div>
+    <div class="text-2xl font-bold text-cyan-400 mt-2">DEFENSIVE</div>
+  </div>
+
+</section>
+
+<!-- UTILITIES -->
+<section id="utilities" class="pb-24">
+
+  <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-8">
+
+    <div>
+      <div class="mono text-xs text-cyan-500 tracking-widest mb-2">
+        // DEPLOYED MODULES
+      </div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white uppercase">
+        Security Arsenal
+      </h2>
+      <p class="mono text-xs text-slate-600 mt-2">
+        SELECT A MODULE TO INSPECT ITS SOURCE
+      </p>
     </div>
 
-    <!-- Tools Grid -->
-    <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-  </section>
+    <div class="flex flex-wrap gap-2" id="filters">
+      <button data-cat="all" class="btn active px-3 py-2 text-xs mono">ALL</button>
+      <button data-cat="network" class="btn px-3 py-2 text-xs mono">NETWORK</button>
+      <button data-cat="logs" class="btn px-3 py-2 text-xs mono">LOGS / SIEM</button>
+      <button data-cat="endpoint" class="btn px-3 py-2 text-xs mono">ENDPOINT</button>
+      <button data-cat="threat" class="btn px-3 py-2 text-xs mono">THREAT INTEL</button>
+    </div>
 
-  <!-- Disclaimer & Footer -->
-  <footer class="border-t border-slate-800/80 py-10 text-center text-sm text-slate-500 px-6">
-    <p class="max-w-2xl mx-auto mb-3 text-slate-400">
-      <strong class="text-slate-300">Disclaimer:</strong> Intended for authorized security testing, lab environments, learning, and defensive monitoring only.
-    </p>
-    <p>Built by <a href="https://github.com/Techmo29" class="text-emerald-400 hover:underline">Mufarowashe Muringani (Techmo29)</a></p>
-  </footer>
+  </div>
 
-  <script>
-    const tools = [
-      { file: "network_packet_sniff.py", cat: "network", badge: "Network", desc: "Captures and inspects live network packets for traffic visibility and protocol analysis.", cmd: "sudo python3 network_packet_sniff.py" },
-      { file: "arp_lan_monitor.py", cat: "network", badge: "Network", desc: "Monitors local ARP traffic to detect spoofing anomalies and unauthorized LAN hosts.", cmd: "sudo python3 arp_lan_monitor.py" },
-      { file: "dns_tunneling_exfiltration_detector.py", cat: "network", badge: "Network", desc: "Flags high-entropy or abnormal DNS query patterns indicative of tunneling and exfiltration.", cmd: "python3 dns_tunneling_exfiltration_detector.py" },
-      { file: "firewall_log_analyzer.py", cat: "logs", badge: "Logs & SIEM", desc: "Parses firewall logs to surface blocked spikes, port scans, and suspicious source IPs.", cmd: "python3 firewall_log_analyzer.py" },
-      { file: "auth_log_brute_force_detector.py", cat: "logs", badge: "Logs & SIEM", desc: "Detects repeated failed authentication attempts, brute-force bursts, and password spraying.", cmd: "python3 auth_log_brute_force_detector.py" },
-      { file: "siem_correlator.py", cat: "logs", badge: "Logs & SIEM", desc: "Correlates multi-source security telemetry to surface high-confidence incident alerts.", cmd: "python3 siem_correlator.py" },
-      { file: "file_integrity_monitor.py", cat: "endpoint", badge: "Endpoint", desc: "Tracks baseline SHA-256 file hashes to alert on unauthorized file modifications or additions.", cmd: "python3 file_integrity_monitor.py" },
-      { file: "suspicious_scripts.yar", cat: "endpoint", badge: "YARA", desc: "Static YARA detection rules for identifying obfuscated or malicious script patterns.", cmd: "yara suspicious_scripts.yar <target_path>" },
-      { file: "email_header_analyzer.py", cat: "threat", badge: "Threat Intel", desc: "Inspects routing hops, SPF/DKIM/DMARC alignment, and spoofing indicators in email headers.", cmd: "python3 email_header_analyzer.py" },
-      { file: "phishing_url_classifier.py", cat: "threat", badge: "Threat Intel", desc: "Extracts lexical and structural URL features to classify potential phishing links.", cmd: "python3 phishing_url_classifier.py" },
-      { file: "password_strength_and_generator.py", cat: "threat", badge: "Credentials", desc: "Evaluates password entropy/weaknesses and generates strong cryptographic credentials.", cmd: "python3 password_strength_and_generator.py" }
-    ];
+  <div class="mono text-xs text-slate-600 mb-4">
+    ROOT DIRECTORY / CYBER-TOOLS / <span id="active-filter" class="text-cyan-400">ALL MODULES</span>
+  </div>
 
-    const grid = document.getElementById("tools-grid");
-    function render(filter = "all") {
-      grid.innerHTML = tools
-        .filter(t => filter === "all" || t.cat === filter)
-        .map(t => `
-          <div class="card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${t.badge}</span>
-                <a href="https://github.com/Techmo29/Cyber-Tools/blob/main/${t.file}" target="_blank" rel="noopener" class="text-xs text-slate-400 hover:text-white">Source ↗</a>
-              </div>
-              <h3 class="font-mono font-semibold text-white text-sm break-all mb-2">${t.file}</h3>
-              <p class="text-slate-400 text-sm leading-relaxed">${t.desc}</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-800/80">
-              <code class="block text-xs font-mono text-slate-300 bg-slate-950 px-3 py-2 rounded-lg overflow-x-auto whitespace-nowrap">${t.cmd}</code>
-            </div>
-          </div>
-        `).join("");
-    }
+  <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.className = "filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700";
-        });
-        btn.className = "filter-btn active px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold";
-        render(btn.dataset.cat);
-      });
-    });
+</section>
 
-    function copyCmd() {
-      navigator.clipboard.writeText(document.getElementById("clone-cmd").innerText);
-      const btn = document.getElementById("copy-btn");
-      btn.innerText = "Copied!";
-      setTimeout(() => btn.innerText = "Copy", 1500);
-    }
+</main>
 
-    render();
-  </script>
+<!-- FOOTER -->
+<footer class="border-t border-cyan-950 bg-black py-10 px-6">
+
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-5">
+
+    <div>
+      <div class="mono text-cyan-400 text-lg">CYBER_TOOLS // NODE_029</div>
+      <p class="text-slate-600 text-sm mt-2">
+        Built for visibility. Designed for defense.
+      </p>
+    </div>
+
+    <div class="text-sm text-slate-600 md:text-right">
+      <p>DEVELOPED BY Mufarowashe Muringani</p>
+      <a href="https://github.com/Techmo29"
+         target="_blank"
+         rel="noopener"
+         class="text-cyan-500 hover:text-white">
+         GITHUB / TECHMO29 ↗
+      </a>
+      <p class="mono text-xs mt-3">AUTHORIZED SECURITY RESEARCH ONLY.</p>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+
+const tools = [
+{
+file:"network_packet_sniff.py",
+cat:"network",
+badge:"PACKET ANALYSIS",
+desc:"Captures and inspects live network packets for traffic visibility and protocol analysis.",
+cmd:"sudo python3 network_packet_sniff.py"
+},
+{
+file:"arp_lan_monitor.py",
+cat:"network",
+badge:"NETWORK SURVEILLANCE",
+desc:"Monitors local ARP traffic to detect spoofing anomalies and unauthorized LAN hosts.",
+cmd:"sudo python3 arp_lan_monitor.py"
+},
+{
+file:"dns_tunneling_exfiltration_detector.py",
+cat:"network",
+badge:"DNS INTELLIGENCE",
+desc:"Flags high-entropy and abnormal DNS query patterns indicative of tunneling and exfiltration.",
+cmd:"python3 dns_tunneling_exfiltration_detector.py"
+},
+{
+file:"firewall_log_analyzer.py",
+cat:"logs",
+badge:"FIREWALL INTELLIGENCE",
+desc:"Parses firewall logs to identify blocked traffic spikes, port scans and suspicious IP addresses.",
+cmd:"python3 firewall_log_analyzer.py"
+},
+{
+file:"auth_log_brute_force_detector.py",
+cat:"logs",
+badge:"AUTHENTICATION",
+desc:"Detects repeated authentication failures, brute-force bursts and password spraying.",
+cmd:"python3 auth_log_brute_force_detector.py"
+},
+{
+file:"siem_correlator.py",
+cat:"logs",
+badge:"EVENT CORRELATION",
+desc:"Correlates multiple security telemetry sources to surface high-confidence incident alerts.",
+cmd:"python3 siem_correlator.py"
+},
+{
+file:"file_integrity_monitor.py",
+cat:"endpoint",
+badge:"ENDPOINT SECURITY",
+desc:"Tracks SHA-256 file hashes to identify unauthorized modifications and suspicious additions.",
+cmd:"python3 file_integrity_monitor.py"
+},
+{
+file:"suspicious_scripts.yar",
+cat:"endpoint",
+badge:"STATIC ANALYSIS",
+desc:"YARA rules for identifying suspicious, obfuscated and potentially malicious script patterns.",
+cmd:"yara suspicious_scripts.yar <target_path>"
+},
+{
+file:"email_header_analyzer.py",
+cat:"threat",
+badge:"EMAIL FORENSICS",
+desc:"Inspects routing hops, SPF/DKIM/DMARC alignment and email spoofing indicators.",
+cmd:"python3 email_header_analyzer.py"
+},
+{
+file:"phishing_url_classifier.py",
+cat:"threat",
+badge:"THREAT INTELLIGENCE",
+desc:"Analyzes lexical and structural URL features to classify potentially malicious links.",
+cmd:"python3 phishing_url_classifier.py"
+},
+{
+file:"password_strength_and_generator.py",
+cat:"threat",
+badge:"CREDENTIAL SECURITY",
+desc:"Evaluates password strength and generates cryptographically strong credentials.",
+cmd:"python3 password_strength_and_generator.py"
+}
+];
+
+const grid = document.getElementById("tools-grid");
+
+function render(filter="all") {
+
+ const filtered = tools.filter(t =>
+   filter === "all" || t.cat === filter
+ );
+
+ grid.innerHTML = filtered.map((t,i) => {
+
+ const github = `https://github.com/Techmo29/Cyber-Tools/blob/main/${encodeURIComponent(t.file)}`;
+
+ return `
+ <article class="panel tool-card p-5 flex flex-col justify-between">
+
+   <div>
+
+     <div class="flex justify-between items-center mb-5">
+       <span class="mono text-[10px] text-cyan-400 border border-cyan-900 px-2 py-1">
+         ${t.badge}
+       </span>
+       <span class="mono text-xs text-slate-700">
+         MOD_${String(i+1).padStart(3,"0")}
+       </span>
+     </div>
+
+     <h3 class="mono text-white text-sm break-all mb-3">
+       ${t.file}
+     </h3>
+
+     <p class="text-slate-400 text-base leading-relaxed">
+       ${t.desc}
+     </p>
+
+   </div>
+
+   <div class="mt-6">
+
+     <div class="border-t border-slate-800 pt-3 mb-3">
+       <div class="mono text-[10px] text-slate-600 mb-2">
+         EXECUTION COMMAND
+       </div>
+       <code class="block text-xs text-cyan-300 bg-black/60 p-3 break-all">
+         ${t.cmd.replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+       </code>
+     </div>
+
+     <a href="${github}"
+        target="_blank"
+        rel="noopener"
+        class="block text-center border border-cyan-950 hover:border-cyan-400 hover:bg-cyan-400 hover:text-black text-cyan-400 mono text-xs py-3 transition">
+        INSPECT SOURCE CODE ↗
+     </a>
+
+   </div>
+
+ </article>
+ `;
+ }).join("");
+
+ document.getElementById("active-filter").textContent =
+   filter.toUpperCase() + " MODULES";
+}
+
+document.querySelectorAll(".filter-btn, #filters button").forEach(btn => {
+ btn.addEventListener("click", () => {
+   document.querySelectorAll("#filters button").forEach(b =>
+     b.classList.remove("active")
+   );
+   btn.classList.add("active");
+   render(btn.dataset.cat);
+ });
+});
+
+function copyCommand() {
+ const command =
+ "git clone https://github.com/Techmo29/Cyber-Tools.git";
+
+ navigator.clipboard.writeText(command).then(() => {
+   const btn = document.querySelector("button[onclick='copyCommand()']");
+   btn.textContent = "COPIED ✓";
+   setTimeout(() => btn.textContent = "COPY CLONE COMMAND", 1500);
+ });
+}
+
+render();
+
+</script>
+
 </body>
 </html>
