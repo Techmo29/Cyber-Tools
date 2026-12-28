@@ -18,6 +18,7 @@ A collection of defensive monitoring, detection, and security utility scripts wr
 
 ### Prerequisites
 
+
 - **Python 3.10+**
 - **YARA** (if running `suspicious_scripts.yar` via CLI or `yara-python`)
 - Elevated privileges (`sudo` / Administrator) where raw packet capture or privileged network interfaces are required
